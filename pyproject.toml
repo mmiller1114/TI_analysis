@@ -1,0 +1,32 @@
+[project]
+name = "ti-analysis"
+version = "0.1.0"
+description = "TI_analysis workflow implemented as a python package"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anndata",
+    "fa2-modified",
+    "igraph",
+    "leidenalg",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pyslingshot",
+    "scanpy",
+    "scvelo",
+    "setuptools<82",
+    "tabulate",
+    "cytotrace2-py",
+    "anndata2ri",
+    "rpy2",
+    "matplotlib-inline",
+    "ipython",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.24,<0.12.0"]
+build-backend = "uv_build"
+
+[project.scripts]
+TI_analysis = "ti_analysis.cli.run_cli:cli_main"
