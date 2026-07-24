@@ -1,0 +1,13 @@
+FROM docker.io/python
+USER root
+
+#copy file for R enviroment
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY ti_analysis-0.1.0.tar.gz ti_analysis-0.1.0.tar.gz
+RUN apt update -y && apt upgrade -y
+#install R and needed packages
+RUN apt install r-base r-base-dev  r-cran-seurat r-bioc-singlecellexperiment -y
+
+#install cytotrace2 from pypl
+RUN uv tool install ti_analysis-0.1.0.tar.gz
+RUN rm ti_analysis-0.1.0.tar.gz

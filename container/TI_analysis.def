@@ -1,0 +1,16 @@
+Bootstrap: docker
+From: python
+
+%files
+ti_analysis-0.1.0.tar.gz ti_analysis-0.1.0.tar.gz
+
+%post
+    apt update -y && apt upgrade -y
+    apt install r-base r-base-dev  r-cran-seurat r-bioc-singlecellexperiment curl ca-certificates -y
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    export PATH="/root/.local/bin/:$PATH"
+    uv tool install ti_analysis-0.1.0.tar.gz
+    rm ti_analysis-0.1.0.tar.gz
+
+%environment
+    export PATH="/root/.local/bin/:$PATH"
