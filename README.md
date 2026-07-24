@@ -12,11 +12,9 @@
 		*uv tool install ti_analysis-0.1.0.tar.gz*
 
 #### Containers:
- A tarballed docker image is available with ti_analysis and all supporting software already installed. It can be built directly from *ti_analysis.tar*, available in the container directory, with either podman or docker.
-
-For use in apptainer, a common image format for HPC, you will need to follow the below steps:
-
-1. download both *ti_analysis.tar* and *ti_analysis.def* from the *container* directory. Place both in the same directory in your system.
+ a Containerfile for podman/docker and a definition file for apptainer are provided under the containers directory. For podman/docker, the image can be installed from the containerfile as normal. however for apptainer, the below instructions should be followed:
+ 
+1. download *ti_analysis-0.1.0.tar.gz*, and *ti_analysis.def* from the *container* directory. Place both in the same directory in your system.
 2. assign apptainer  a system directory for temporary files with the below command:
 		*export APPTAINER_TMPDRI = {dir}*
 3. run apptainer build using the ti_analysis.def file
