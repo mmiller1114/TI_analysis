@@ -11,6 +11,17 @@
 - download the .whl file or tar.gz file from GitHub and install it with UV as a tool
 		*uv tool install ti_analysis-0.1.0.tar.gz*
 
+#### Containers:
+ A tarballed docker image is available with ti_analysis and all supporting software already installed. It can be built directly from *ti_analysis.tar*, available in the container directory, with either podman or docker.
+
+For use in apptainer, a common image format for HPC, you will need to follow the below steps:
+
+1. download both *ti_analysis.tar* and *ti_analysis.def* from the *container* directory. Place both in the same directory in your system.
+2. assign apptainer  a system directory for temporary files with the below command:
+		*export APPTAINER_TMPDRI = {dir}*
+3. run apptainer build using the ti_analysis.def file
+		*apptainer build ti_analysis.sif ti_analysis.def*
+
 #### Direct install:
 - the workflow can also be installed in a python environment directly as a python package
 *python pip install ti_analysis-0.1.0.tar.gz*
